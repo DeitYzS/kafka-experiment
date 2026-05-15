@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080f1a;
+  --color-surface: #0e1929;
+  --color-border: #1e3048;
+  --color-text: #e2e8f0;
+  --color-muted: #4a6080;
+  --color-kafka: #f59e0b;
+  --color-p0: #818cf8;
+  --color-p1: #f472b6;
+  --color-p2: #2dd4bf;
+  --color-p3: #fb923c;
+  --color-p4: #4ade80;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(-8px); background-color: rgba(245, 158, 11, 0.1); }
+  to   { opacity: 1; transform: translateY(0);    background-color: transparent; }
+}
+
+@keyframes flash-val {
+  0%, 100% { color: var(--color-text); }
+  50%      { color: var(--color-kafka); }
+}
+
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+.animate-row-in    { animation: row-in 0.45s ease-out forwards; }
+.animate-flash     { animation: flash-val 0.4s ease-out; }
